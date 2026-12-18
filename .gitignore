@@ -1,0 +1,53 @@
+# Angular dependencies, caches, and build output
+node_modules/
+/patient-viewer-web/.angular/
+/patient-viewer-web/.sass-cache/
+/patient-viewer-web/dist/
+/patient-viewer-web/out-tsc/
+/patient-viewer-web/tmp/
+/patient-viewer-web/bazel-out/
+/patient-viewer-web/coverage/
+
+# .NET build output and restored NuGet packages
+/PathologyPatientViewer/**/[Bb]in/
+/PathologyPatientViewer/**/[Oo]bj/
+/PathologyPatientViewer/packages/
+
+# Local IDE files
+/patient-viewer-web/.vscode/
+.vs/
+.idea/
+.history/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.sublime-workspace
+
+# Logs, local databases, and slide files
+*.log
+*.[Mm][Dd][Ff]
+*.[Nn][Dd][Ff]
+*.[Ll][Dd][Ff]
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sdf
+*.[Ss][Vv][Ss]
+
+# Local secret files and private keys
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+secrets.json
+secrets.config
+*.publishsettings
+*.pfx
+*.p12
+*.key
