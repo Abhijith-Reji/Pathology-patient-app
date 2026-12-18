@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f1f5f7;
+  color: #173345;
+  font-family: system-ui, sans-serif;
+}
+
+.patient-page {
+  box-sizing: border-box;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: #fff;
+  border: 1px solid #dce6ec;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgb(15 42 55 / 6%);
+}
+
+h1, h2 { margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.intro { margin: 0.35rem 0 1.25rem; color: #526674; }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+label {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #aebfc9;
+  border-radius: 8px;
+  background: #f8fbfc;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+
+.form-footer, .section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-footer { margin-top: 1rem; }
+.section-heading { justify-content: space-between; }
+
+button {
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #08776e;
+  border-radius: 8px;
+  background: #08776e;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:not(:disabled):hover { background: #065b55; }
+button.secondary { background: #fff; color: #065b55; }
+button.secondary:hover { background: #e8f3f2; }
+button:disabled {
+  border-color: #e1e8ec;
+  background: #e1e8ec;
+  color: #526674;
+  cursor: not-allowed;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 2px solid #08776e;
+  outline-offset: 2px;
+}
+
+.status { margin: 0.5rem 0 0; color: #345568; }
+.form-footer .status { margin: 0; }
+.status:empty { display: none; }
+
+.table-scroll {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid #dce6ec;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  min-width: 24rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td { padding: 0.75rem 1rem; }
+th { background: #e8f3f2; }
+td { border-top: 1px solid #dce6ec; }
+tbody tr:nth-child(even) { background: #f7fafb; }
+td:first-child, td:last-child { white-space: nowrap; }
+
+@media (max-width: 40rem) {
+  .fields { grid-template-columns: 1fr; }
+}

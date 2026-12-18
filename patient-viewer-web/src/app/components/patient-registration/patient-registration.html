@@ -1,0 +1,57 @@
+<main class="patient-page">
+    <section class="card" aria-labelledby="registration-title">
+        <h1 id="registration-title">Register a patient</h1>
+        <p class="intro">Enter a fictional patient for this demo.</p>
+
+        <form #form="ngForm" (ngSubmit)="save()">
+            <div class="fields">
+                <label>First name
+                    <input name="firstName" [(ngModel)]="patient.FirstName" required>
+                </label>
+                <label>Last name
+                    <input name="lastName" [(ngModel)]="patient.LastName" required>
+                </label>
+                <label>Date of birth
+                    <input type="date" name="dateOfBirth" [(ngModel)]="patient.DateOfBirth" required>
+                </label>
+            </div>
+            <div class="form-footer">
+                <button type="submit" [disabled]="form.invalid">Save patient</button>
+                <p class="status" role="status">{{ saveMessage() }}</p>
+            </div>
+        </form>
+    </section>
+
+    <section class="card" aria-labelledby="patients-title">
+        <div class="section-heading">
+            <h2 id="patients-title">Patients</h2>
+            <button type="button" class="secondary" (click)="loadPatients()">
+                Load patients
+            </button>
+        </div>
+        <p class="status" role="status">{{ listMessage() }}</p>
+
+        @if (patients().length) {
+        <div class="table-scroll">
+            <table aria-labelledby="patients-title">
+                <thead>
+                    <tr>
+                        <th scope="col">Patient ID</th>
+                        <th scope="col">Full name</th>
+                        <th scope="col">Date of birth</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (p of patients(); track p.id) {
+                    <tr>
+                        <td>#{{ p.id }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.dob || 'Not recorded' }}</td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        }
+    </section>
+</main>
